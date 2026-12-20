@@ -734,9 +734,9 @@ address { margin-top: 1rem; font-style: normal; }
   }
   .site-nav.is-open {
     display: flex;
-    height: calc(100svh - var(--header-offset));
-    min-height: calc(100svh - var(--header-offset));
-    max-height: calc(100svh - var(--header-offset));
+    height: calc(100svh - var(--header-offset) + 2px);
+    min-height: calc(100svh - var(--header-offset) + 2px);
+    max-height: calc(100svh - var(--header-offset) + 2px);
     overflow-y: auto;
     overscroll-behavior: contain;
   }
