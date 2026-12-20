@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book a Visit | Pank's Studio, Majra, Dehradun</title>
+  <meta name="description" content="Book a free strength day, a gym plan, or Zumba at Pank's Studio in Majra, Dehradun.">
+  <meta name="theme-color" content="#10201b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      Pank's Studio
+    </a>
+    <div class="header-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5 7.2 7.2 0 1 0 20.5 14.2z"/></svg>
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
+      </button>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html#fees">Fees</a>
+      <a href="index.html#photos">Studio</a>
+      <a href="index.html#trainer">Trainer</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="directions.html">Directions</a>
+      <a class="button button-gold" href="booking.html" aria-current="page">Book a visit</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="eyebrow eyebrow-gold">First strength day free</p>
+        <h1>Book your visit</h1>
+        <p class="hero-intro">Fill in the form and the studio will confirm your time. Vijender, the strength trainer, has 6 years of experience.</p>
+      </div>
+    </section>
+    <section class="section booking-page">
+    <div class="wrap booking-page-grid">
+      <div>
+        <p class="eyebrow">How booking works</p>
+        <h2>Three short steps</h2>
+        <p class="intro">The first strength day is free. Name and phone are enough to send the request.</p>
+        <ul class="steps">
+          <li>Send your name and phone number.</li>
+          <li>Add a preferred day and time if you already know them.</li>
+          <li>Send the form. The studio receives the booking by email and confirms your time.</li>
+        </ul>
+        <p class="small">Bring water and comfortable clothes. School students should bring an identity card. Need help finding the studio? <a href="directions.html">See directions</a>.</p>
+        <p class="small"><a href="tel:+919368185929">Call +91 93681 85929</a></p>
+      </div>
+
+      <div class="join booking" id="join">
+        <form id="booking-form" novalidate>
+          <h2 id="booking-title" tabindex="-1">Your details</h2>
+          <p class="booking-intro">Name and phone are required. Email, day, and time are optional.</p>
+          <p class="booking-call"><a href="tel:+919368185929">Call +91 93681 85929</a></p>
+          <p class="booking-plan" id="booking-plan">Booking: Strength, free day</p>
+          <input type="hidden" id="plan" name="plan" value="Strength, free day">
+
+          <div class="booking-grid">
+            <div class="field">
+              <label for="name">Full Name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Enter your name" aria-describedby="name-error">
+              <p class="error" id="name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="phone">Phone Number *</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="18" placeholder="10-digit mobile number" aria-describedby="phone-error">
+              <p class="error" id="phone-error" hidden></p>
+            </div>
+            <div class="field field-wide">
+              <label for="email">Email Address (Optional)</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="you@example.com" aria-describedby="email-error">
+              <p class="error" id="email-error" hidden></p>
+            </div>
+            <div class="field" id="day-field">
+              <label for="day">Preferred Day (Optional)</label>
+              <select id="day" name="day">
+                <option value="">Select a day</option>
+              </select>
+            </div>
+            <div class="field" id="time-field">
+              <label for="time">Preferred Time (Optional)</label>
+              <select id="time" name="time">
+                <option value="">Select a time</option>
+                <option value="Morning">Morning, 6:00 to 10:00 am</option>
+                <option value="Evening">Evening, 5:30 to 10:00 pm</option>
+              </select>
+            </div>
+            <p class="booking-note field-wide" id="zumba-day-note" hidden>The studio will confirm your Zumba day.</p>
+            <div class="field field-wide">
+              <label for="request">Any Special Request? (Optional)</label>
+              <textarea id="request" name="request" rows="4" maxlength="500" placeholder="e.g. Personal trainer, workout preferences..."></textarea>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="agree">
+              <input id="agree" name="agree" type="checkbox" aria-describedby="agree-error">
+              <label for="agree">I agree to the <a href="terms.html" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a></label>
+            </div>
+            <p class="error" id="agree-error" hidden></p>
+          </div>
+
+          <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+          <button class="confirm" id="confirm" type="submit"><span id="confirm-text">Confirm Booking</span> <span class="arrow" aria-hidden="true">→</span></button>
+          <p class="booking-note">We use your details only to arrange your visit. Ask us any time to delete them.</p>
+        </form>
+
+        <div id="booking-result" hidden>
+          <h2 id="result-title" tabindex="-1"></h2>
+          <p class="booking-intro" id="result-text"></p>
+          <dl class="result">
+            <div><dt>Plan</dt><dd id="result-item"></dd></div>
+            <div><dt>Name</dt><dd id="result-name"></dd></div>
+            <div><dt>Phone</dt><dd id="result-phone"></dd></div>
+            <div id="result-email-row"><dt>Email</dt><dd id="result-email"></dd></div>
+            <div id="result-day-row"><dt>Preferred day</dt><dd id="result-day"></dd></div>
+            <div id="result-time-row"><dt>Preferred time</dt><dd id="result-time"></dd></div>
+          </dl>
+          <p class="booking-note" id="result-id-card" hidden>Bring your school identity card.</p>
+          <a class="confirm" id="result-action" href="tel:+919368185929">Call the studio</a>
+          <button class="plain-button booking-close" type="button">Book another visit</button>
+        </div>
+      </div>
+    </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">Pank's Studio</p>
+        <p>A Fitness Unit in Majra, Dehradun.</p>
+      </div>
+      <div>
+        <p>219, Lane 5, Chaman Vihar, Sewla Kalan<br>Majra, Dehradun 248171</p>
+        <p><a href="tel:+919368185929">+91 93681 85929</a></p>
+      </div>
+      <div>
+        <p><a href="index.html">Home</a> · <a href="directions.html">Directions</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="tel:+919368185929">Call</a>
+    <a href="#join">Book free day</a>
+  </div>
+
+  <script src="main.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
