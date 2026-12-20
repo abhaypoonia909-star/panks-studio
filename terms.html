@@ -2,10 +2,11 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Terms &amp; Conditions | Pank's Studio</title>
   <meta name="description" content="Booking terms for Pank's Studio, Majra, Dehradun.">
   <meta name="theme-color" content="#10201b">
+  <link rel="canonical" href="https://panks-studio.vercel.app/terms.html">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
@@ -13,17 +14,29 @@
 <body>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
-    <a class="logo" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Pank's Studio</a>
+    <a class="logo" href="index.html">
+      <img src="favicon.svg" alt="" width="32" height="32">
+      <span class="logo-text">Pank's Studio</span>
+    </a>
     <div class="header-actions">
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5 7.2 7.2 0 1 0 20.5 14.2z"/></svg>
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
       </button>
-      <a class="button button-gold" href="booking.html">Book a visit</a>
+      <a class="header-book" href="booking.html">Book</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html#fees">Fees</a>
+      <a href="index.html#photos">Studio</a>
+      <a href="index.html#trainer">Trainer</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="directions.html">Directions</a>
+      <a class="menu-call" href="tel:+919368185929">Call +91 93681 85929</a>
+      <a class="button button-gold" href="booking.html">Book a visit</a>
+    </nav>
   </header>
 
-  <!-- The studio owner must approve this page before the site goes live. -->
   <main id="content">
     <section class="page-hero">
       <div class="wrap">
@@ -48,7 +61,7 @@
       <p>Fees and timings are those shown on this website.</p>
 
       <h2>Your details</h2>
-      <p>We use your name, phone number, email, preferred day, preferred time and request only to arrange your visit. The booking is sent to the studio Gmail. Ask us any time to delete them.</p>
+      <p>We use your name, phone number, email, preferred day, preferred time and request only to arrange your visit. The booking is sent to the studio Gmail. Read the <a href="privacy.html">privacy page</a>. Ask us any time to delete them.</p>
 
       <h2>Contact</h2>
       <p>Call or WhatsApp <a href="tel:+919368185929">+91 93681 85929</a>, or visit 219, Lane 5, Chaman Vihar, Sewla Kalan, Majra, Dehradun 248171.</p>
@@ -67,15 +80,10 @@
         <p><a href="tel:+919368185929">+91 93681 85929</a></p>
       </div>
       <div>
-        <p><a href="index.html">Home</a> · <a href="booking.html">Book a visit</a> · <a href="directions.html">Directions</a></p>
+        <p><a href="index.html">Home</a> · <a href="booking.html">Book a visit</a> · <a href="privacy.html">Privacy</a> · <a href="directions.html">Directions</a></p>
       </div>
     </div>
   </footer>
-
-  <div class="mobile-bar">
-    <a href="tel:+919368185929">Call</a>
-    <a href="booking.html">Book free day</a>
-  </div>
 
   <script src="main.js"></script>
 </body>

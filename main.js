@@ -63,6 +63,7 @@ const nav = document.getElementById("site-nav");
 
 function setMenu(open) {
   nav.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.textContent = open ? "Close" : "Menu";
 }
@@ -78,6 +79,10 @@ if (menuButton && nav) {
 
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape") setMenu(false);
+  });
+
+  window.addEventListener("resize", function () {
+    if (window.matchMedia("(min-width: 861px)").matches) setMenu(false);
   });
 }
 
@@ -175,27 +180,33 @@ if (picker && studentBox) {
 
 const photoGrid = document.getElementById("photo-grid");
 if (photoGrid) {
-  PHOTOS.forEach(function (photo) {
-    const figure = document.createElement("figure");
-    const image = document.createElement("img");
-    const caption = document.createElement("figcaption");
+  if (!photoGrid.querySelector("figure")) {
+    PHOTOS.forEach(function (photo) {
+      const figure = document.createElement("figure");
+      const image = document.createElement("img");
+      const caption = document.createElement("figcaption");
 
-    image.src = "images/" + photo.file;
-    image.alt = photo.text + " at Pank's Studio, Dehradun";
-    image.loading = "lazy";
-    image.width = 1200;
-    image.height = 900;
-    caption.textContent = photo.text;
+      image.src = "images/" + photo.file;
+      image.alt = photo.text + " at Pank's Studio, Dehradun";
+      image.loading = "lazy";
+      image.width = 1200;
+      image.height = 900;
+      caption.textContent = photo.text;
 
-    figure.append(image, caption);
+      figure.append(image, caption);
+      photoGrid.append(figure);
+    });
+  }
+
+  photoGrid.querySelectorAll("figure").forEach(function (figure) {
+    const caption = figure.querySelector("figcaption");
     figure.tabIndex = 0;
     figure.setAttribute("role", "button");
-    figure.setAttribute("aria-label", "View larger photo: " + photo.text);
-    photoGrid.append(figure);
+    figure.setAttribute("aria-label", "View larger photo: " + (caption ? caption.textContent : "studio photo"));
   });
 
   const photos = document.getElementById("photos");
-  if (photos) photos.hidden = PHOTOS.length === 0;
+  if (photos) photos.hidden = photoGrid.querySelectorAll("figure").length === 0;
 
   const viewer = document.getElementById("photo-view");
   if (viewer) {

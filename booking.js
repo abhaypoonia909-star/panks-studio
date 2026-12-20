@@ -41,27 +41,32 @@ function isZumba(item) {
   return item.indexOf("Zumba") === 0;
 }
 
-// Local date as YYYY-MM-DD. Do not use toISOString(), which can change the day.
-function dateKey(date) {
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return date.getFullYear() + "-" + month + "-" + day;
+// Booking days follow India time, the same clock as the open/closed badge.
+function indiaNow() {
+  return new Date(Date.now() + 330 * 60 * 1000);
 }
 
-function todayLocal() {
-  const now = new Date();
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+// India date as YYYY-MM-DD. Do not use toISOString(), which can change the day.
+function dateKey(date) {
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
+  return date.getUTCFullYear() + "-" + month + "-" + day;
+}
+
+function todayIndia() {
+  const now = indiaNow();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
 }
 
 function formatDay(key) {
   const parts = key.split("-");
-  const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-  return SHORT_DAY_NAMES[date.getDay()] + ", " + date.getDate() + " " + SHORT_MONTH_NAMES[date.getMonth()];
+  const date = new Date(Date.UTC(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2])));
+  return SHORT_DAY_NAMES[date.getUTCDay()] + ", " + date.getUTCDate() + " " + SHORT_MONTH_NAMES[date.getUTCMonth()];
 }
 
 function minutesNow() {
-  const now = new Date();
-  return now.getHours() * 60 + now.getMinutes();
+  const now = indiaNow();
+  return now.getUTCHours() * 60 + now.getUTCMinutes();
 }
 
 function sessionEnded(session) {
@@ -81,13 +86,13 @@ function fillDays() {
   empty.textContent = "Select a day";
   fields.day.appendChild(empty);
 
-  const start = todayLocal();
+  const start = todayIndia();
   for (let i = 0; i < 7; i++) {
-    const date = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+    const date = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), start.getUTCDate() + i));
     const option = document.createElement("option");
     option.value = dateKey(date);
     option.textContent = formatDay(option.value);
-    option.disabled = CLOSED_DAYS.indexOf(date.getDay()) !== -1 || (i === 0 && bothSessionsEnded());
+    option.disabled = CLOSED_DAYS.indexOf(date.getUTCDay()) !== -1 || (i === 0 && bothSessionsEnded());
     fields.day.appendChild(option);
   }
 
@@ -98,7 +103,7 @@ function fillDays() {
 function updateTimes() {
   const morning = fields.time.querySelector('option[value="Morning"]');
   const evening = fields.time.querySelector('option[value="Evening"]');
-  const isToday = fields.day.value === dateKey(todayLocal());
+  const isToday = fields.day.value === dateKey(todayIndia());
   morning.disabled = isToday && sessionEnded(SESSIONS[0]);
   evening.disabled = isToday && sessionEnded(SESSIONS[1]);
   if ((fields.time.value === "Morning" && morning.disabled) ||
@@ -223,7 +228,9 @@ function rememberLocalBooking() {
 
 function readJson(response) {
   if (!response.ok) throw new Error("bad response");
-  return response.json();
+  return response.text().then(function (text) {
+    return JSON.parse(text);
+  });
 }
 
 function sendBooking(booking) {
@@ -235,7 +242,7 @@ function sendBooking(booking) {
 
   setSending(true);
   const stopper = new AbortController();
-  const timer = setTimeout(function () { stopper.abort(); }, 25000);
+  const timer = setTimeout(function () { stopper.abort(); }, 45000);
   const request = BOOKING_URL
     ? fetch(BOOKING_URL, { method: "POST", body: JSON.stringify(booking), signal: stopper.signal })
         .then(readJson)
@@ -269,11 +276,18 @@ function sendBooking(booking) {
           if (result && (result.success === true || result.success === "true")) {
             rememberLocalBooking();
             showResult(booking, "saved");
+          } else if (result && /activat/i.test(String(result.message || ""))) {
+            showResult(booking, "failed", "The booking email is not ready yet. Call the studio to book.");
           } else showResult(booking, "failed", "The booking email could not be sent. Call the studio to book.");
         });
 
   request
-    .catch(function () { showResult(booking, "failed"); })
+    .catch(function (error) {
+      const timedOut = error && error.name === "AbortError";
+      showResult(booking, "failed", timedOut
+        ? "The booking service took too long. Call the studio to book."
+        : "The booking could not be sent. Call the studio to book.");
+    })
     .finally(function () {
       clearTimeout(timer);
       setSending(false);

@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Pank's Studio | Gym and Zumba in Majra, Dehradun</title>
   <meta name="description" content="Strength gym and Zumba in Chaman Vihar, Majra, Dehradun. First strength day free. Google rating 4.6 from 41 reviews. Monthly plans from ₹1,200.">
   <meta name="theme-color" content="#10201b">
@@ -12,11 +12,9 @@
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- GO-LIVE: replace YOUR-DOMAIN and remove the comment marks.
-  <link rel="canonical" href="https://YOUR-DOMAIN/">
-  <meta property="og:url" content="https://YOUR-DOMAIN/">
-  <meta property="og:image" content="https://YOUR-DOMAIN/images/share.jpg">
-  -->
+  <link rel="canonical" href="https://panks-studio.vercel.app/">
+  <meta property="og:url" content="https://panks-studio.vercel.app/">
+  <meta property="og:image" content="https://panks-studio.vercel.app/images/share.jpg">
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -70,13 +68,14 @@
   <header class="site-header">
     <a class="logo" href="index.html">
       <img src="favicon.svg" alt="" width="32" height="32">
-      Pank's Studio
+      <span class="logo-text">Pank's Studio</span>
     </a>
     <div class="header-actions">
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark mode">
         <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 14.2A8.4 8.4 0 0 1 9.8 3.5 7.2 7.2 0 1 0 20.5 14.2z"/></svg>
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.1 5.1l1.6 1.6M17.3 17.3l1.6 1.6M18.9 5.1l-1.6 1.6M6.7 17.3l-1.6 1.6"/></svg>
       </button>
+      <a class="header-book" href="booking.html">Book</a>
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
     </div>
     <nav class="site-nav" id="site-nav" aria-label="Main">
@@ -85,6 +84,7 @@
       <a href="#trainer">Trainer</a>
       <a href="reviews.html">Reviews</a>
       <a href="directions.html">Directions</a>
+      <a class="menu-call" href="tel:+919368185929">Call +91 93681 85929</a>
       <a class="button button-gold" href="booking.html">Book a visit</a>
     </nav>
   </header>
@@ -149,7 +149,44 @@
       <div class="wrap">
         <p class="eyebrow">The studio</p>
         <h2>Inside the studio</h2>
-        <div class="photo-grid" id="photo-grid"></div>
+        <div class="photo-grid" id="photo-grid">
+          <figure>
+            <img src="images/studio-1.jpg" alt="Studio entrance on Lane 5 at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Studio entrance on Lane 5</figcaption>
+          </figure>
+          <figure>
+            <img src="images/studio-3.jpg" alt="Look Fit and Feel Fit at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Look Fit and Feel Fit</figcaption>
+          </figure>
+          <figure>
+            <img src="images/strength-floor.jpg" alt="Strength floor at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Strength floor</figcaption>
+          </figure>
+          <figure>
+            <img src="images/strength-machines.jpg" alt="Strength machines at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Strength machines</figcaption>
+          </figure>
+          <figure>
+            <img src="images/strength-room.jpg" alt="Machine room at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Machine room</figcaption>
+          </figure>
+          <figure>
+            <img src="images/strength-weights.jpg" alt="Free weights and benches at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Free weights and benches</figcaption>
+          </figure>
+          <figure>
+            <img src="images/strength-turf.jpg" alt="Strength stations at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Strength stations</figcaption>
+          </figure>
+          <figure>
+            <img src="images/cardio-floor.jpg" alt="Cardio floor at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Cardio floor</figcaption>
+          </figure>
+          <figure>
+            <img src="images/zumba-hall.jpg" alt="Zumba and activity hall at Pank's Studio, Dehradun" width="1200" height="900" loading="lazy">
+            <figcaption>Zumba and activity hall</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -251,6 +288,7 @@
             <div><dt>2 days</dt><dd>₹100</dd></div>
           </dl>
           <p class="small">After the free day, pay ₹100 for 2 days or take a full plan.</p>
+          <p class="small"><a href="#join" data-book="Strength, 2 days">Book 2 days</a></p>
         </div>
         <div class="fee-card">
         <table class="fee-table">
@@ -424,10 +462,10 @@
               <p class="error" id="agree-error" hidden></p>
             </div>
 
-            <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+            <div class="trap" aria-hidden="true" inert><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 
             <button class="confirm" id="confirm" type="submit"><span id="confirm-text">Confirm Booking</span> <span class="arrow" aria-hidden="true">→</span></button>
-            <p class="booking-note">We use your details only to arrange your visit. Ask us any time to delete them.</p>
+            <p class="booking-note">We use your details only to arrange your visit. Read the <a href="privacy.html">privacy page</a>. Ask us any time to delete them.</p>
           </form>
 
           <div id="booking-result" hidden>
@@ -462,15 +500,10 @@
       </div>
       <div>
         <p><a href="tel:+919368185929">+91 93681 85929</a></p>
-        <p><a href="reviews.html">Reviews</a> · <a href="directions.html">Directions</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
+        <p><a href="reviews.html">Reviews</a> · <a href="directions.html">Directions</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms &amp; Conditions</a></p>
       </div>
     </div>
   </footer>
-
-  <div class="mobile-bar">
-    <a href="tel:+919368185929">Call</a>
-    <a href="#join" data-book="Strength, free day">Book free day</a>
-  </div>
 
   <dialog class="photo-view" id="photo-view">
     <button class="photo-view-close" type="button">Close</button>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://panks-studio.vercel.app/sitemap.xml
