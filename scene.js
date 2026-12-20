@@ -286,7 +286,7 @@
       plans: { position: [0, 0.75, 11.2], target: [0, -0.1, 0] }
     };
     const PHONE = {
-      closeUp: { position: [-7.6, 4.05, 7.6], target: [-1.5, -1.15, 0] },
+      closeUp: { position: [-1.2, 3.7, 12.4], target: [0, 1.25, 0] },
       plans: { position: [-9.6, 2.2, 12.2], target: [0, -0.95, 0] }
     };
 
@@ -347,13 +347,13 @@
 
       // Short phones: move the barbell lower so it stays clear of the text.
       if (aspect < 1) {
-        const lower = (0.95 + Math.max(760 - renderer.domElement.clientHeight, 0) * 0.009) * (1 - progress);
+        const lower = (0.12 + Math.max(760 - renderer.domElement.clientHeight, 0) * 0.007) * (1 - progress);
         position.y += lower;
         target.y += lower;
       }
 
-      // Step back on narrow windows so both ends of the bar stay in view.
-      const needed = aspect < 1 ? 0.5 : 1.5;
+      // Step back on narrow windows so the full 3D bar, plates, and both ends stay in view.
+      const needed = aspect < 1 ? 1.08 : 1.5;
       if (aspect < needed) position.sub(target).multiplyScalar(needed / aspect).add(target);
 
       if (!reducedMotion) {
