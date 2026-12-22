@@ -154,7 +154,7 @@ function showPlan() {
 
   document.getElementById("picker-fee").textContent = fee;
   document.getElementById("picker-text").textContent =
-    "for " + months + (months === "1" ? " month" : " months") + " of strength";
+    "for " + months + (months === "1" ? " month" : " months") + " of strength training";
 
   // scene.js reads this number and loads that many plates.
   document.getElementById("stage").dataset.plates = PLATES[months];

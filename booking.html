@@ -40,9 +40,9 @@
   <main id="content">
     <section class="page-hero">
       <div class="wrap">
-        <p class="eyebrow eyebrow-gold">First strength day free</p>
-        <h1>Book your visit</h1>
-        <p class="hero-intro">Fill in the form and the studio will confirm your time. Vijender, the strength trainer, has 6 years of experience.</p>
+        <p class="eyebrow eyebrow-gold">Try before you join</p>
+        <h1>Book your free trial day</h1>
+        <p class="hero-intro">Send your details and the studio will confirm your time. Train with the gym trainer, who has 6 years of experience.</p>
       </div>
     </section>
     <section class="section booking-page">
@@ -50,11 +50,11 @@
       <div>
         <p class="eyebrow">How booking works</p>
         <h2>Three short steps</h2>
-        <p class="intro">The first strength day is free. Name and phone are enough to send the request.</p>
+        <p class="intro">Any customer can book a free trial, gym plan, or Zumba. Name and phone are enough to send the request.</p>
         <ul class="steps">
           <li>Send your name and phone number.</li>
-          <li>Add a preferred day and time for a gym visit if you already know them. For Zumba, the studio confirms the class day.</li>
-          <li>Send the form. The studio receives the booking by email and confirms your time.</li>
+          <li>Add a preferred day and time for a gym visit if you already know them. For Zumba, Nikal Pal and the studio confirm the class day.</li>
+          <li>Send the form. The studio receives the booking by email and confirms your time. There is no online payment.</li>
         </ul>
         <p class="small">Bring water and comfortable clothes. School students should bring an identity card. Need help finding the studio? <a href="directions.html">See directions</a>.</p>
         <p class="small"><a href="tel:+919368185929">Call +91 93681 85929</a></p>
@@ -63,12 +63,25 @@
       <div class="join booking" id="join">
         <form id="booking-form" novalidate>
           <h2 id="booking-title" tabindex="-1">Your details</h2>
-          <p class="booking-intro">Name and phone are required. Email, day, and time are optional.</p>
+          <p class="booking-intro">Choose a plan. Name and phone are required. Email, day, and time are optional.</p>
           <p class="booking-call"><a href="tel:+919368185929">Call +91 93681 85929</a></p>
           <p class="booking-plan" id="booking-plan">Booking: Strength, free day</p>
-          <input type="hidden" id="plan" name="plan" value="Strength, free day">
 
           <div class="booking-grid">
+            <div class="field field-wide">
+              <label for="plan">Plan *</label>
+              <select id="plan" name="plan">
+                <option value="Strength, free day">Strength, free day</option>
+                <option value="Strength, 2 days">Strength, 2 days</option>
+                <option value="Strength, 1 month (office)">Strength, 1 month (office)</option>
+                <option value="Strength, 1 month (school student)">Strength, 1 month (school student)</option>
+                <option value="Strength, 3 months">Strength, 3 months</option>
+                <option value="Strength, 6 months">Strength, 6 months</option>
+                <option value="Strength, 12 months">Strength, 12 months</option>
+                <option value="Zumba, 1 day">Zumba, 1 day</option>
+                <option value="Zumba, 1 month">Zumba, 1 month</option>
+              </select>
+            </div>
             <div class="field">
               <label for="name">Full Name *</label>
               <input id="name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="Enter your name" aria-describedby="name-error">
@@ -129,6 +142,7 @@
             <div id="result-email-row"><dt>Email</dt><dd id="result-email"></dd></div>
             <div id="result-day-row"><dt>Preferred day</dt><dd id="result-day"></dd></div>
             <div id="result-time-row"><dt>Preferred time</dt><dd id="result-time"></dd></div>
+            <div id="result-request-row" hidden><dt>Request</dt><dd id="result-request"></dd></div>
           </dl>
           <p class="booking-note" id="result-id-card" hidden>Bring your school identity card.</p>
           <a class="confirm" id="result-action" href="tel:+919368185929">Call the studio</a>
@@ -143,7 +157,7 @@
     <div class="wrap footer-grid">
       <div>
         <p class="footer-brand">Pank's Studio</p>
-        <p>A Fitness Unit in Majra, Dehradun.</p>
+        <p>A Fitness Unit in Majra, Dehradun. Train smart. Stay consistent.</p>
       </div>
       <div>
         <p>219, Lane 5, Chaman Vihar, Sewla Kalan<br>Majra, Dehradun 248171</p>

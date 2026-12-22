@@ -242,7 +242,7 @@ function sendBooking(booking) {
 
   setSending(true);
   const stopper = new AbortController();
-  const timer = setTimeout(function () { stopper.abort(); }, 45000);
+  const timer = setTimeout(function () { stopper.abort(); }, 60000);
   const request = BOOKING_URL
     ? fetch(BOOKING_URL, { method: "POST", body: JSON.stringify(booking), signal: stopper.signal })
         .then(readJson)
@@ -256,18 +256,21 @@ function sendBooking(booking) {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: "New Pank's Studio booking: " + booking.name,
+          _subject: "New Pank's Studio booking: " + booking.name + " · " + booking.item,
           _template: "table",
           _captcha: "false",
           _honey: booking.website,
+          _replyto: booking.email || BOOKING_EMAIL,
           Plan: booking.item,
           Name: booking.name,
           Phone: booking.phone,
           Email: booking.email || "None",
-          Day: booking.day || "None",
+          Day: booking.day ? formatDay(booking.day) + " (" + booking.day + ")" : "None",
           Time: booking.time || "None",
           Request: booking.request || "None",
-          "Booking ID": booking.id
+          "School ID needed": booking.item.indexOf("school student") !== -1 ? "Yes" : "No",
+          "Booking ID": booking.id,
+          Page: location.pathname.split("/").pop() || "index.html"
         }),
         signal: stopper.signal
       })
@@ -326,6 +329,7 @@ function showResult(booking, type, message) {
   showOptionalRow("result-email-row", "result-email", booking.email);
   showOptionalRow("result-day-row", "result-day", booking.day ? formatDay(booking.day) : "");
   showOptionalRow("result-time-row", "result-time", booking.time);
+  showOptionalRow("result-request-row", "result-request", booking.request);
   document.getElementById("result-id-card").hidden = !booking.item.includes("school student");
 
   const link = document.getElementById("result-action");
@@ -370,6 +374,11 @@ if (bookingForm) {
 
   bookingForm.addEventListener("change", function (event) {
     if (event.target.name === "day") updateTimes();
+    if (event.target.name === "plan") {
+      fields.plan.value = validPlan(fields.plan.value);
+      showPlanLabel();
+      updateVisitFields();
+    }
   });
 
   document.querySelectorAll(".booking-close").forEach(function (button) {
