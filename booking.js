@@ -241,10 +241,8 @@ function sendBooking(booking) {
   }
 
   setSending(true);
-  const stopper = new AbortController();
-  const timer = setTimeout(function () { stopper.abort(); }, 60000);
   const request = BOOKING_URL
-    ? fetch(BOOKING_URL, { method: "POST", body: JSON.stringify(booking), signal: stopper.signal })
+    ? fetch(BOOKING_URL, { method: "POST", body: JSON.stringify(booking) })
         .then(readJson)
         .then(function (result) {
           if (result && result.ok) {
@@ -270,8 +268,7 @@ function sendBooking(booking) {
           "School ID needed": booking.item.indexOf("school student") !== -1 ? "Yes" : "No",
           "Booking ID": booking.id,
           Page: location.pathname.split("/").pop() || "index.html"
-        }),
-        signal: stopper.signal
+        })
       })
         .then(readJson)
         .then(function (result) {
@@ -284,14 +281,10 @@ function sendBooking(booking) {
         });
 
   request
-    .catch(function (error) {
-      const timedOut = error && error.name === "AbortError";
-      showResult(booking, "failed", timedOut
-        ? "The booking service took too long. Call the studio to book."
-        : "The booking could not be sent. Call the studio to book.");
+    .catch(function () {
+      showResult(booking, "failed", "The booking could not be sent. Call the studio to book.");
     })
     .finally(function () {
-      clearTimeout(timer);
       setSending(false);
     });
 }
