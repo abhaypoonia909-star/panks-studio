@@ -201,7 +201,7 @@ function openBooking(item) {
 function setSending(on) {
   sending = on;
   confirmButton.disabled = on;
-  document.getElementById("confirm-text").textContent = on ? "Sending..." : "Confirm Booking";
+  document.getElementById("confirm-text").textContent = on ? "Sending, please wait..." : "Confirm Booking";
 }
 
 function recentLocalBookings() {
@@ -233,6 +233,45 @@ function readJson(response) {
   });
 }
 
+function formSubmitPayload(booking) {
+  return {
+    _subject: "New Pank's Studio booking: " + booking.name + " · " + booking.item,
+    _template: "table",
+    _captcha: "false",
+    _honey: booking.website,
+    Plan: booking.item,
+    Name: booking.name,
+    Phone: booking.phone,
+    Email: booking.email || "None",
+    Day: booking.day ? formatDay(booking.day) + " (" + booking.day + ")" : "None",
+    Time: booking.time || "None",
+    Request: booking.request || "None",
+    "School ID needed": booking.item.indexOf("school student") !== -1 ? "Yes" : "No",
+    "Booking ID": booking.id,
+    Page: location.pathname.split("/").pop() || "index.html"
+  };
+}
+
+function postFormSubmit(booking) {
+  return fetch("https://formsubmit.co/ajax/" + encodeURIComponent(BOOKING_FORM), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(formSubmitPayload(booking))
+  }).then(readJson);
+}
+
+// FormSubmit can drop a request or take more than a minute. Retry before telling the customer it failed.
+function postFormSubmitWithRetry(booking, attempt) {
+  return postFormSubmit(booking).catch(function (error) {
+    if (attempt >= 3) throw error;
+    return new Promise(function (resolve) {
+      setTimeout(resolve, 1200 * attempt);
+    }).then(function () {
+      return postFormSubmitWithRetry(booking, attempt + 1);
+    });
+  });
+}
+
 function sendBooking(booking) {
   // Hidden field that people never see. Only spam bots fill it in.
   if (booking.website) return showResult(booking, "saved");
@@ -250,27 +289,7 @@ function sendBooking(booking) {
             showResult(booking, "saved");
           } else showResult(booking, "failed", result && result.message);
         })
-    : fetch("https://formsubmit.co/ajax/" + encodeURIComponent(BOOKING_FORM), {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: "New Pank's Studio booking: " + booking.name + " · " + booking.item,
-          _template: "table",
-          _captcha: "false",
-          _honey: booking.website,
-          Plan: booking.item,
-          Name: booking.name,
-          Phone: booking.phone,
-          Email: booking.email || "None",
-          Day: booking.day ? formatDay(booking.day) + " (" + booking.day + ")" : "None",
-          Time: booking.time || "None",
-          Request: booking.request || "None",
-          "School ID needed": booking.item.indexOf("school student") !== -1 ? "Yes" : "No",
-          "Booking ID": booking.id,
-          Page: location.pathname.split("/").pop() || "index.html"
-        })
-      })
-        .then(readJson)
+    : postFormSubmitWithRetry(booking, 1)
         .then(function (result) {
           if (result && (result.success === true || result.success === "true")) {
             rememberLocalBooking();
