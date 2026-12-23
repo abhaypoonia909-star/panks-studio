@@ -260,7 +260,6 @@ function sendBooking(booking) {
           _template: "table",
           _captcha: "false",
           _honey: booking.website,
-          _replyto: booking.email || BOOKING_EMAIL,
           Plan: booking.item,
           Name: booking.name,
           Phone: booking.phone,
