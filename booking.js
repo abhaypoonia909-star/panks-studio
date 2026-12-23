@@ -1,7 +1,7 @@
-// Booking form. Uses PHONE, BOOKING_URL, BOOKING_EMAIL, CLOSED_DAYS and SESSIONS from main.js.
+// Booking form. Uses PHONE, BOOKING_URL, BOOKING_EMAIL, BOOKING_FORM, CLOSED_DAYS and SESSIONS from main.js.
 //
 // If BOOKING_URL is set, the booking goes to the Google Sheet and the owner email.
-// Otherwise the booking is emailed to BOOKING_EMAIL. WhatsApp is not used.
+// Otherwise the booking is emailed through FormSubmit to BOOKING_EMAIL. WhatsApp is not used.
 
 const bookingForm = document.getElementById("booking-form");
 const bookingResult = document.getElementById("booking-result");
@@ -252,7 +252,7 @@ function sendBooking(booking) {
             showResult(booking, "saved");
           } else showResult(booking, "failed", result && result.message);
         })
-    : fetch("https://formsubmit.co/ajax/" + encodeURIComponent(BOOKING_EMAIL), {
+    : fetch("https://formsubmit.co/ajax/" + encodeURIComponent(BOOKING_FORM), {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({

@@ -6,6 +6,8 @@ const PHONE = "919368185929";
 // While this is empty, bookings are emailed to BOOKING_EMAIL.
 const BOOKING_URL = "";
 const BOOKING_EMAIL = "abhaypoonia902@gmail.com";
+// FormSubmit hash from the activation email. Use this instead of the naked Gmail address.
+const BOOKING_FORM = "3756fd70f3d00427f223c35271e5ffbb";
 
 // 0 = Sunday. Use [] if the gym is open every day.
 // Also update "Closed on Sunday" and the hours block in index.html.
